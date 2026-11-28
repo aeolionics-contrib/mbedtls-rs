@@ -216,10 +216,11 @@ impl<'d> EspAccel<'d> {
         feature = "esp32h2"
     ))]
     pub fn with_ecc(mut self, ecc: esp_hal::peripherals::ECC<'d>) -> Self {
-        self.ecc = Some(esp_hal::ecc::EccBackend::new(
-            ecc,
-            esp_hal::ecc::Config::default(),
-        ));
+        // esp-hal's main branch returns a Result (its 1.2 releases didn't).
+        self.ecc = Some(
+            esp_hal::ecc::EccBackend::new(ecc, esp_hal::ecc::Config::default())
+                .expect("the ECC backend takes its default configuration"),
+        );
         self
     }
 
